@@ -1,0 +1,6 @@
+{
+  "name": "SJAS Super Specialty Hospital",
+  "description": "Official-grade multi-page healthcare website for SJAS Super Specialty Hospital in Dhanbad, Jharkhand, featuring specialities, doctor directory, patient care guidance, and appointment requests.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

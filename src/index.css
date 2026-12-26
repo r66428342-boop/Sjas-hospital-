@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  /* SJAS Brand Palette */
+  --color-sjas-navy: #10243a;
+  --color-sjas-royal: #173451;
+  --color-sjas-gold: #c6a46a;
+  --color-sjas-gold-hover: #b39054;
+  --color-sjas-white: #ffffff;
+  --color-sjas-soft: #f5f7fa;
+  --color-sjas-ice: #eaf1f6;
+  --color-sjas-teal: #4b9995;
+  --color-sjas-ink: #263646;
+  --color-sjas-muted: #687786;
+
+  /* Typography */
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-ui: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --sjas-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  color: #263646;
+  background-color: #ffffff;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+/* Subtle architectural grid for verified-photograph placeholder canvases */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(198, 164, 106, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(198, 164, 106, 0.08) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.architectural-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(16, 36, 58, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 36, 58, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Gentle entrance animation respecting reduced motion */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0.01;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-rise {
+  animation: fadeRise 650ms var(--sjas-ease) both;
+}
+
+.animate-fade-rise-delay-1 {
+  animation: fadeRise 650ms var(--sjas-ease) 100ms both;
+}
+
+.animate-fade-rise-delay-2 {
+  animation: fadeRise 650ms var(--sjas-ease) 200ms both;
+}
+
+.animate-page-enter {
+  animation: pageFadeIn 320ms var(--sjas-ease) both;
+}
+
+/* Smooth hover lift for interactive editorial cards */
+.sjas-card-hover {
+  transition:
+    transform 240ms var(--sjas-ease),
+    border-color 220ms var(--sjas-ease),
+    box-shadow 260ms var(--sjas-ease);
+}
+
+.sjas-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(16, 36, 58, 0.075);
+}
+
+/* Refined scrollbar accents */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f7fa;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 36, 58, 0.24);
+  border-radius: 999px;
+  border: 2px solid #f5f7fa;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(198, 164, 106, 0.85);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #c6a46a;
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-rise,
+  .animate-fade-rise-delay-1,
+  .animate-fade-rise-delay-2,
+  .animate-page-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .sjas-card-hover:hover {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
